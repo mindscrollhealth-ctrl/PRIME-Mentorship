@@ -1,0 +1,1190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PRIME Mentorship — Research Mentorship for the Next Generation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy: #0B1F3A;
+    --navy-mid: #142D52;
+    --navy-light: #1E3F6F;
+    --gold: #C8960C;
+    --gold-light: #F0B429;
+    --gold-pale: #FEF3C7;
+    --cream: #FAF7F2;
+    --cream-dark: #F0EBE1;
+    --text: #0B1F3A;
+    --text-muted: #4A5568;
+    --text-light: #718096;
+    --white: #FFFFFF;
+    --border: rgba(11,31,58,0.12);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    padding: 0 4rem;
+    height: 68px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(250,247,242,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+  }
+
+  .nav-logo-mark {
+    width: 36px;
+    height: 36px;
+    background: var(--navy);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .nav-logo-mark span {
+    font-family: 'Instrument Serif', serif;
+    color: var(--gold-light);
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 1;
+  }
+
+  .nav-wordmark {
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 500;
+    font-size: 15px;
+    color: var(--navy);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    text-decoration: none;
+    font-size: 14px;
+    color: var(--text-muted);
+    font-weight: 400;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--navy); }
+
+  .nav-cta {
+    background: var(--navy);
+    color: var(--white) !important;
+    padding: 8px 20px;
+    border-radius: 6px;
+    font-weight: 500 !important;
+    font-size: 14px !important;
+    transition: background 0.2s !important;
+  }
+  .nav-cta:hover { background: var(--navy-light) !important; color: var(--white) !important; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 120px 2rem 80px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 80% 60% at 50% 20%, rgba(200,150,12,0.08) 0%, transparent 70%),
+                radial-gradient(ellipse 60% 50% at 20% 80%, rgba(11,31,58,0.06) 0%, transparent 60%);
+    pointer-events: none;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--gold-pale);
+    border: 1px solid rgba(200,150,12,0.3);
+    border-radius: 100px;
+    padding: 6px 16px;
+    font-size: 13px;
+    color: #92670A;
+    font-weight: 500;
+    margin-bottom: 2rem;
+    animation: fadeUp 0.7s ease both;
+  }
+
+  .hero-badge::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--gold);
+  }
+
+  .hero h1 {
+    font-family: 'Instrument Serif', serif;
+    font-size: clamp(3.2rem, 7vw, 6rem);
+    font-weight: 400;
+    line-height: 1.05;
+    color: var(--navy);
+    max-width: 900px;
+    margin-bottom: 1.5rem;
+    animation: fadeUp 0.7s 0.1s ease both;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .hero-sub {
+    font-size: 1.15rem;
+    color: var(--text-muted);
+    max-width: 560px;
+    line-height: 1.7;
+    font-weight: 300;
+    margin-bottom: 2.5rem;
+    animation: fadeUp 0.7s 0.2s ease both;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    flex-wrap: wrap;
+    justify-content: center;
+    animation: fadeUp 0.7s 0.3s ease both;
+  }
+
+  .btn-primary {
+    background: var(--navy);
+    color: var(--white);
+    padding: 14px 28px;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: transform 0.15s, background 0.2s;
+  }
+  .btn-primary:hover { transform: translateY(-1px); background: var(--navy-light); }
+
+  .btn-secondary {
+    background: transparent;
+    color: var(--navy);
+    padding: 14px 28px;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 400;
+    text-decoration: none;
+    border: 1px solid var(--border);
+    transition: transform 0.15s, border-color 0.2s;
+  }
+  .btn-secondary:hover { transform: translateY(-1px); border-color: rgba(11,31,58,0.3); }
+
+  .hero-universities {
+    margin-top: 5rem;
+    animation: fadeUp 0.7s 0.45s ease both;
+  }
+
+  .hero-universities p {
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-light);
+    margin-bottom: 1.2rem;
+    font-weight: 500;
+  }
+
+  .uni-logos {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2.5rem;
+    flex-wrap: wrap;
+  }
+
+  .uni-pill {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-muted);
+    padding: 6px 16px;
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    background: var(--white);
+    white-space: nowrap;
+  }
+
+  /* STATS STRIP */
+  .stats-strip {
+    background: var(--navy);
+    padding: 3.5rem 4rem;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2rem;
+  }
+
+  .stat-item {
+    text-align: center;
+    border-right: 1px solid rgba(255,255,255,0.1);
+    padding: 0 1rem;
+  }
+  .stat-item:last-child { border-right: none; }
+
+  .stat-num {
+    font-family: 'Instrument Serif', serif;
+    font-size: 3rem;
+    color: var(--gold-light);
+    line-height: 1;
+    margin-bottom: 0.4rem;
+  }
+
+  .stat-label {
+    font-size: 13px;
+    color: rgba(255,255,255,0.55);
+    font-weight: 400;
+    letter-spacing: 0.03em;
+  }
+
+  /* SECTION SHARED */
+  section { padding: 6rem 4rem; }
+
+  .section-label {
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 500;
+    margin-bottom: 1rem;
+  }
+
+  .section-title {
+    font-family: 'Instrument Serif', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 400;
+    color: var(--navy);
+    line-height: 1.15;
+    margin-bottom: 1.2rem;
+  }
+
+  .section-sub {
+    font-size: 1rem;
+    color: var(--text-muted);
+    line-height: 1.7;
+    font-weight: 300;
+    max-width: 520px;
+  }
+
+  /* HOW IT WORKS */
+  .how-section { background: var(--white); }
+
+  .how-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .how-steps {
+    margin-top: 3rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .how-step {
+    display: flex;
+    gap: 1.5rem;
+    align-items: flex-start;
+    padding: 1.5rem 0;
+    border-bottom: 1px solid var(--border);
+    cursor: pointer;
+    transition: padding-left 0.2s;
+  }
+  .how-step:first-child { border-top: 1px solid var(--border); }
+  .how-step:hover { padding-left: 8px; }
+
+  .step-num {
+    font-family: 'Instrument Serif', serif;
+    font-size: 2rem;
+    color: var(--gold);
+    line-height: 1;
+    min-width: 40px;
+    margin-top: 2px;
+  }
+
+  .step-content h3 {
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--navy);
+    margin-bottom: 6px;
+  }
+
+  .step-content p {
+    font-size: 14px;
+    color: var(--text-muted);
+    line-height: 1.65;
+    font-weight: 300;
+  }
+
+  .how-visual {
+    position: relative;
+  }
+
+  .how-card {
+    background: var(--cream);
+    border-radius: 16px;
+    padding: 2rem;
+    border: 1px solid var(--border);
+  }
+
+  .match-profile {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 1rem;
+    background: var(--white);
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    margin-bottom: 10px;
+    transition: transform 0.2s;
+  }
+  .match-profile:hover { transform: translateX(4px); }
+
+  .avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 500;
+    font-size: 14px;
+    flex-shrink: 0;
+  }
+
+  .avatar-a { background: #E8EDF7; color: #1E3F6F; }
+  .avatar-b { background: #FEF3C7; color: #92670A; }
+  .avatar-c { background: #EDF7EE; color: #1A5C20; }
+
+  .match-info { flex: 1; min-width: 0; }
+  .match-name { font-size: 14px; font-weight: 500; color: var(--navy); }
+  .match-role { font-size: 12px; color: var(--text-light); margin-top: 1px; }
+
+  .match-tag {
+    font-size: 11px;
+    padding: 3px 10px;
+    border-radius: 100px;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+  .tag-harvard { background: #FEECEC; color: #9B1C1C; }
+  .tag-mit { background: #FEF3C7; color: #92670A; }
+  .tag-stanford { background: #FEF3C7; color: #8B2500; }
+
+  .connect-arrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    font-size: 12px;
+    color: var(--text-light);
+    margin: 10px 0;
+  }
+
+  .connect-arrow::before,
+  .connect-arrow::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* PROGRAMS */
+  .programs-section { background: var(--cream); }
+
+  .programs-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin-top: 3rem;
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .program-card {
+    background: var(--white);
+    border-radius: 14px;
+    padding: 2rem;
+    border: 1px solid var(--border);
+    transition: transform 0.2s, box-shadow 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .program-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+  }
+
+  .program-card.gold::before { background: var(--gold); }
+  .program-card.navy::before { background: var(--navy); }
+  .program-card.teal::before { background: #1A7A6E; }
+
+  .program-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px rgba(11,31,58,0.1);
+  }
+
+  .program-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    margin-bottom: 1.2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .program-icon.gold { background: var(--gold-pale); }
+  .program-icon.navy { background: #E8EDF7; }
+  .program-icon.teal { background: #E0F5F3; }
+
+  .program-icon svg { width: 22px; height: 22px; }
+
+  .program-card h3 {
+    font-size: 17px;
+    font-weight: 500;
+    color: var(--navy);
+    margin-bottom: 8px;
+  }
+
+  .program-card p {
+    font-size: 14px;
+    color: var(--text-muted);
+    line-height: 1.65;
+    font-weight: 300;
+    margin-bottom: 1.2rem;
+  }
+
+  .program-detail {
+    font-size: 12px;
+    color: var(--text-light);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .program-detail::before {
+    content: '';
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--gold);
+    flex-shrink: 0;
+  }
+
+  /* MENTORS */
+  .mentors-section { background: var(--navy); padding: 6rem 4rem; }
+
+  .mentors-section .section-label { color: var(--gold-light); }
+  .mentors-section .section-title { color: var(--white); }
+  .mentors-section .section-sub { color: rgba(255,255,255,0.55); }
+
+  .mentors-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.2rem;
+    margin-top: 3rem;
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .mentor-card {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 12px;
+    padding: 1.5rem;
+    transition: background 0.2s, transform 0.2s;
+  }
+  .mentor-card:hover { background: rgba(255,255,255,0.1); transform: translateY(-3px); }
+
+  .mentor-avatar {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.12);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Instrument Serif', serif;
+    font-size: 18px;
+    color: var(--gold-light);
+    margin-bottom: 1rem;
+  }
+
+  .mentor-name {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--white);
+    margin-bottom: 3px;
+  }
+
+  .mentor-title {
+    font-size: 12px;
+    color: rgba(255,255,255,0.5);
+    margin-bottom: 8px;
+    line-height: 1.4;
+    font-weight: 300;
+  }
+
+  .mentor-uni {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--gold-light);
+  }
+
+  .mentor-field {
+    display: inline-block;
+    margin-top: 10px;
+    font-size: 11px;
+    padding: 3px 10px;
+    border-radius: 100px;
+    background: rgba(200,150,12,0.15);
+    color: var(--gold-light);
+  }
+
+  /* TESTIMONIALS */
+  .testimonials-section { background: var(--white); }
+
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin-top: 3rem;
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .testimonial-card {
+    background: var(--cream);
+    border-radius: 14px;
+    padding: 2rem;
+    border: 1px solid var(--border);
+  }
+
+  .testimonial-quote {
+    font-family: 'Instrument Serif', serif;
+    font-size: 1.5rem;
+    color: var(--gold);
+    margin-bottom: 0.8rem;
+  }
+
+  .testimonial-text {
+    font-size: 14px;
+    color: var(--text-muted);
+    line-height: 1.7;
+    font-weight: 300;
+    font-style: italic;
+    margin-bottom: 1.5rem;
+  }
+
+  .testimonial-author {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .testimonial-avatar {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 500;
+  }
+
+  .testimonial-name { font-size: 14px; font-weight: 500; color: var(--navy); }
+  .testimonial-role { font-size: 12px; color: var(--text-light); }
+
+  /* APPLY */
+  .apply-section {
+    background: var(--cream-dark);
+    text-align: center;
+  }
+
+  .apply-inner {
+    max-width: 680px;
+    margin: 0 auto;
+  }
+
+  .apply-cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.2rem;
+    margin-top: 3rem;
+    text-align: left;
+  }
+
+  .apply-card {
+    background: var(--white);
+    border-radius: 14px;
+    padding: 2rem;
+    border: 1px solid var(--border);
+    transition: transform 0.2s;
+  }
+  .apply-card:hover { transform: translateY(-3px); }
+
+  .apply-card-label {
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-weight: 500;
+    margin-bottom: 0.8rem;
+  }
+  .apply-card-label.student { color: var(--navy); }
+  .apply-card-label.mentor { color: var(--gold); }
+
+  .apply-card h3 {
+    font-family: 'Instrument Serif', serif;
+    font-size: 1.5rem;
+    color: var(--navy);
+    margin-bottom: 0.7rem;
+    font-weight: 400;
+  }
+
+  .apply-card p {
+    font-size: 14px;
+    color: var(--text-muted);
+    line-height: 1.6;
+    font-weight: 300;
+    margin-bottom: 1.5rem;
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--navy);
+    padding: 4rem;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 3rem;
+    border-top: 1px solid rgba(255,255,255,0.08);
+  }
+
+  .footer-brand .nav-logo-mark {
+    border: 1px solid rgba(255,255,255,0.15);
+    margin-bottom: 1rem;
+  }
+
+  .footer-tagline {
+    font-size: 14px;
+    color: rgba(255,255,255,0.4);
+    line-height: 1.6;
+    font-weight: 300;
+    max-width: 280px;
+    margin-top: 0.8rem;
+  }
+
+  .footer-col h4 {
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.35);
+    margin-bottom: 1.2rem;
+    font-weight: 500;
+  }
+
+  .footer-col ul { list-style: none; }
+
+  .footer-col li { margin-bottom: 0.7rem; }
+
+  .footer-col a {
+    text-decoration: none;
+    font-size: 14px;
+    color: rgba(255,255,255,0.55);
+    font-weight: 300;
+    transition: color 0.2s;
+  }
+  .footer-col a:hover { color: var(--white); }
+
+  .footer-bottom {
+    background: var(--navy);
+    padding: 1.5rem 4rem;
+    border-top: 1px solid rgba(255,255,255,0.06);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .footer-bottom p {
+    font-size: 13px;
+    color: rgba(255,255,255,0.3);
+    font-weight: 300;
+  }
+
+  .footer-nonprofit {
+    font-size: 12px;
+    color: var(--gold-light);
+    font-weight: 500;
+    letter-spacing: 0.05em;
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(18px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .fade-in {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+  /* MOBILE */
+  @media (max-width: 900px) {
+    nav { padding: 0 1.5rem; }
+    .nav-links { display: none; }
+    section { padding: 4rem 1.5rem; }
+    .stats-strip { grid-template-columns: 2fr 2fr; padding: 2.5rem 1.5rem; }
+    .how-grid { grid-template-columns: 1fr; gap: 3rem; }
+    .programs-grid { grid-template-columns: 1fr; }
+    .mentors-grid { grid-template-columns: 1fr 1fr; }
+    .testimonials-grid { grid-template-columns: 1fr; }
+    .apply-cards { grid-template-columns: 1fr; }
+    footer { grid-template-columns: 1fr 1fr; padding: 3rem 1.5rem; }
+    .footer-bottom { padding: 1.5rem; flex-direction: column; gap: 8px; }
+    .hero { padding: 100px 1.5rem 60px; }
+    .mentors-section { padding: 4rem 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">
+    <div class="nav-logo-mark"><span>P</span></div>
+    <span class="nav-wordmark">PRIME Mentorship</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#how">How it works</a></li>
+    <li><a href="#programs">Programs</a></li>
+    <li><a href="#mentors">Mentors</a></li>
+    <li><a href="#apply">Apply</a></li>
+    <li><a href="#apply" class="nav-cta">Get Started</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-badge">Now accepting applications for Fall 2025</div>
+  <h1>Where <em>student researchers</em> meet their future advisors</h1>
+  <p class="hero-sub">PRIME pairs driven high school and undergraduate researchers with PhD mentors from the world's top universities — at no cost, because talent shouldn't depend on connections.</p>
+  <div class="hero-actions">
+    <a href="#apply" class="btn-primary">Apply as a Student</a>
+    <a href="#apply" class="btn-secondary">Become a Mentor</a>
+  </div>
+  <div class="hero-universities">
+    <p>Mentors from</p>
+    <div class="uni-logos">
+      <span class="uni-pill">Harvard</span>
+      <span class="uni-pill">MIT</span>
+      <span class="uni-pill">Stanford</span>
+      <span class="uni-pill">Princeton</span>
+      <span class="uni-pill">Caltech</span>
+      <span class="uni-pill">Yale</span>
+      <span class="uni-pill">Columbia</span>
+      <span class="uni-pill">+ more</span>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-strip">
+  <div class="stat-item">
+    <div class="stat-num">1,200+</div>
+    <div class="stat-label">Students mentored</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">340+</div>
+    <div class="stat-label">PhD mentors</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">28</div>
+    <div class="stat-label">Universities represented</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">100%</div>
+    <div class="stat-label">Free for students</div>
+  </div>
+</div>
+
+<!-- HOW IT WORKS -->
+<section class="how-section" id="how">
+  <div class="how-grid">
+    <div>
+      <div class="section-label">How it works</div>
+      <h2 class="section-title">Research mentorship, made simple</h2>
+      <p class="section-sub">From application to published paper, PRIME supports you at every step of your research journey.</p>
+
+      <div class="how-steps">
+        <div class="how-step">
+          <div class="step-num">01</div>
+          <div class="step-content">
+            <h3>Apply & tell us your interests</h3>
+            <p>Submit a short application describing your research interests, background, and goals. No experience required — just curiosity and drive.</p>
+          </div>
+        </div>
+        <div class="how-step">
+          <div class="step-num">02</div>
+          <div class="step-content">
+            <h3>Get matched with a PhD mentor</h3>
+            <p>Our team reviews your profile and pairs you with a PhD candidate or postdoc whose research aligns with your interests.</p>
+          </div>
+        </div>
+        <div class="how-step">
+          <div class="step-num">03</div>
+          <div class="step-content">
+            <h3>Conduct real research together</h3>
+            <p>Meet weekly with your mentor, develop a research question, and work toward a genuine contribution — paper, report, or presentation.</p>
+          </div>
+        </div>
+        <div class="how-step">
+          <div class="step-num">04</div>
+          <div class="step-content">
+            <h3>Share your work with the world</h3>
+            <p>Present at PRIME's symposium, submit to journals, and build a research portfolio that opens doors to top universities and labs.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="how-visual fade-in">
+      <div class="how-card">
+        <p style="font-size: 12px; color: var(--text-light); margin-bottom: 1rem; letter-spacing: 0.05em; text-transform: uppercase; font-weight: 500;">Your match</p>
+
+        <div class="match-profile">
+          <div class="avatar avatar-a">JS</div>
+          <div class="match-info">
+            <div class="match-name">Jordan Smith</div>
+            <div class="match-role">Student — Computational Biology</div>
+          </div>
+        </div>
+
+        <div class="connect-arrow">paired with</div>
+
+        <div class="match-profile">
+          <div class="avatar avatar-b">DK</div>
+          <div class="match-info">
+            <div class="match-name">Dr. Diana Kim</div>
+            <div class="match-role">PhD Candidate, Biomedical Informatics</div>
+          </div>
+          <span class="match-tag tag-harvard">Harvard</span>
+        </div>
+
+        <div style="margin-top: 1.2rem; padding-top: 1.2rem; border-top: 1px solid var(--border);">
+          <p style="font-size: 12px; color: var(--text-light); margin-bottom: 0.7rem; font-weight: 500;">Research project</p>
+          <p style="font-size: 14px; color: var(--text); line-height: 1.5; font-weight: 400;">Predicting cancer drug resistance using graph neural networks</p>
+          <div style="display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap;">
+            <span style="font-size: 11px; padding: 3px 10px; border-radius: 100px; background: #E8EDF7; color: #1E3F6F; font-weight: 500;">Machine Learning</span>
+            <span style="font-size: 11px; padding: 3px 10px; border-radius: 100px; background: #E0F5F3; color: #1A5C40; font-weight: 500;">Oncology</span>
+          </div>
+        </div>
+
+        <div style="margin-top: 1.2rem; padding: 0.9rem; background: var(--gold-pale); border-radius: 8px; border: 1px solid rgba(200,150,12,0.2);">
+          <p style="font-size: 12px; color: #92670A; font-weight: 500;">✓ Week 6 of 16 — Manuscript in progress</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROGRAMS -->
+<section class="programs-section" id="programs">
+  <div style="max-width: 1200px; margin: 0 auto;">
+    <div class="section-label">Our programs</div>
+    <h2 class="section-title">A track for every researcher</h2>
+    <p class="section-sub">Whether you're just starting out or ready to publish, PRIME has a program designed for your level.</p>
+
+    <div class="programs-grid">
+      <div class="program-card gold fade-in">
+        <div class="program-icon gold">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#92670A" stroke-width="1.8">
+            <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+            <path d="M2 17l10 5 10-5M2 12l10 5 10-5"/>
+          </svg>
+        </div>
+        <h3>Research Foundations</h3>
+        <p>An 8-week introduction to the research process. Perfect for students with no prior experience who want to understand how scientific inquiry works.</p>
+        <div class="program-detail">Grades 9–10 · 8 weeks · Online</div>
+        <div class="program-detail" style="margin-top: 4px;">2 hrs/week commitment</div>
+      </div>
+
+      <div class="program-card navy fade-in">
+        <div class="program-icon navy">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#1E3F6F" stroke-width="1.8">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/>
+          </svg>
+        </div>
+        <h3>PRIME Scholar</h3>
+        <p>Our flagship 16-week mentored research program. Students are paired 1-on-1 with a PhD mentor and work toward a publishable research project.</p>
+        <div class="program-detail">Grades 10–12 · 16 weeks · Hybrid</div>
+        <div class="program-detail" style="margin-top: 4px;">4–6 hrs/week commitment</div>
+      </div>
+
+      <div class="program-card teal fade-in">
+        <div class="program-icon teal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#1A7A6E" stroke-width="1.8">
+            <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.63A2 2 0 012 1h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 8.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/>
+          </svg>
+        </div>
+        <h3>PRIME Advanced</h3>
+        <p>For undergraduate students seeking deep collaboration with faculty-affiliated researchers. Includes co-authorship opportunities and conference presentations.</p>
+        <div class="program-detail">Undergraduates · 6 months · Online</div>
+        <div class="program-detail" style="margin-top: 4px;">8–10 hrs/week commitment</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MENTORS -->
+<section class="mentors-section" id="mentors">
+  <div style="max-width: 1200px; margin: 0 auto;">
+    <div class="section-label">Our mentors</div>
+    <h2 class="section-title">Learn from tomorrow's leading researchers</h2>
+    <p class="section-sub">Every PRIME mentor is a current PhD student or postdoc at a top-tier institution, carefully vetted for both expertise and communication skills.</p>
+
+    <div class="mentors-grid">
+      <div class="mentor-card">
+        <div class="mentor-avatar">AR</div>
+        <div class="mentor-name">Anika Ramirez</div>
+        <div class="mentor-title">PhD Candidate, Neuroscience</div>
+        <div class="mentor-uni">MIT</div>
+        <div class="mentor-field">Cognitive Science</div>
+      </div>
+      <div class="mentor-card">
+        <div class="mentor-avatar">JC</div>
+        <div class="mentor-name">James Chen</div>
+        <div class="mentor-title">Postdoc, Computer Science</div>
+        <div class="mentor-uni">Stanford</div>
+        <div class="mentor-field">NLP / AI</div>
+      </div>
+      <div class="mentor-card">
+        <div class="mentor-avatar">FO</div>
+        <div class="mentor-name">Fatima Osei</div>
+        <div class="mentor-title">PhD Candidate, Public Health</div>
+        <div class="mentor-uni">Harvard</div>
+        <div class="mentor-field">Epidemiology</div>
+      </div>
+      <div class="mentor-card">
+        <div class="mentor-avatar">MB</div>
+        <div class="mentor-name">Marcus Bell</div>
+        <div class="mentor-title">PhD Candidate, Physics</div>
+        <div class="mentor-uni">Caltech</div>
+        <div class="mentor-field">Quantum Computing</div>
+      </div>
+      <div class="mentor-card">
+        <div class="mentor-avatar">LP</div>
+        <div class="mentor-name">Leila Patel</div>
+        <div class="mentor-title">PhD Candidate, Climate Science</div>
+        <div class="mentor-uni">Princeton</div>
+        <div class="mentor-field">Environmental Science</div>
+      </div>
+      <div class="mentor-card">
+        <div class="mentor-avatar">DW</div>
+        <div class="mentor-name">David Wang</div>
+        <div class="mentor-title">Postdoc, Biochemistry</div>
+        <div class="mentor-uni">Yale</div>
+        <div class="mentor-field">Protein Folding</div>
+      </div>
+      <div class="mentor-card">
+        <div class="mentor-avatar">SI</div>
+        <div class="mentor-name">Sasha Ibrahim</div>
+        <div class="mentor-title">PhD Candidate, Economics</div>
+        <div class="mentor-uni">Columbia</div>
+        <div class="mentor-field">Behavioral Econ</div>
+      </div>
+      <div class="mentor-card">
+        <div class="mentor-avatar">NK</div>
+        <div class="mentor-name">Nadia Kovacs</div>
+        <div class="mentor-title">PhD Candidate, Materials Science</div>
+        <div class="mentor-uni">MIT</div>
+        <div class="mentor-field">Nanotechnology</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials-section">
+  <div style="max-width: 1200px; margin: 0 auto;">
+    <div class="section-label">Student outcomes</div>
+    <h2 class="section-title">Real students, real research</h2>
+    <p class="section-sub">Hear from PRIME alumni who went on to publish papers, earn scholarships, and gain admission to their dream programs.</p>
+
+    <div class="testimonials-grid">
+      <div class="testimonial-card fade-in">
+        <div class="testimonial-quote">&ldquo;</div>
+        <p class="testimonial-text">PRIME gave me access to a mentor I never would have found on my own. We co-authored a paper on climate modeling that I presented at AGU — and it's what got me into MIT's atmospheric science program.</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar" style="background: #E8EDF7; color: #1E3F6F;">KL</div>
+          <div>
+            <div class="testimonial-name">Kira Lim</div>
+            <div class="testimonial-role">Now at MIT · Climate Science</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card fade-in">
+        <div class="testimonial-quote">&ldquo;</div>
+        <p class="testimonial-text">I had never touched academic research before PRIME. My mentor from Harvard walked me through everything — literature review, methodology, writing. I published in a peer-reviewed journal as a high school junior.</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar" style="background: #FEF3C7; color: #92670A;">TG</div>
+          <div>
+            <div class="testimonial-name">Theo Garcia</div>
+            <div class="testimonial-role">Now at Stanford · Bioengineering</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card fade-in">
+        <div class="testimonial-quote">&ldquo;</div>
+        <p class="testimonial-text">As a first-gen student with no alumni network, PRIME was a lifeline. My mentor helped me not just with research but with understanding academic culture, applications, and what a PhD path actually looks like.</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar" style="background: #EDF7EE; color: #1A5C20;">AM</div>
+          <div>
+            <div class="testimonial-name">Amara Mensah</div>
+            <div class="testimonial-role">Now at Yale · Sociology</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- APPLY -->
+<section class="apply-section" id="apply">
+  <div class="apply-inner">
+    <div class="section-label">Get involved</div>
+    <h2 class="section-title">Ready to begin?</h2>
+    <p class="section-sub" style="margin: 0 auto;">Applications open on a rolling basis. Join a community of students and researchers committed to advancing knowledge — together.</p>
+
+    <div class="apply-cards">
+      <div class="apply-card">
+        <div class="apply-card-label student">For students</div>
+        <h3>Apply to PRIME</h3>
+        <p>Open to high school students (grades 9–12) and undergraduates worldwide. No prior research experience required.</p>
+        <a href="#" class="btn-primary" style="display: inline-block; font-size: 14px; padding: 12px 24px;">Start Application</a>
+      </div>
+      <div class="apply-card">
+        <div class="apply-card-label mentor">For PhD researchers</div>
+        <h3>Become a Mentor</h3>
+        <p>Are you a PhD student or postdoc at a top research university? Give back, build mentorship skills, and shape the next generation.</p>
+        <a href="#" class="btn-secondary" style="display: inline-block; font-size: 14px; padding: 12px 24px;">Apply as Mentor</a>
+      </div>
+    </div>
+
+    <p style="font-size: 13px; color: var(--text-light); margin-top: 2rem;">PRIME Mentorship is a registered 501(c)(3) nonprofit. Mentorship is always free for students.</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">
+    <div class="nav-logo-mark"><span>P</span></div>
+    <div class="footer-tagline">PRIME Mentorship connects aspiring researchers with PhD scientists from the world's leading universities — free, always.</div>
+  </div>
+  <div class="footer-col">
+    <h4>Programs</h4>
+    <ul>
+      <li><a href="#">Research Foundations</a></li>
+      <li><a href="#">PRIME Scholar</a></li>
+      <li><a href="#">PRIME Advanced</a></li>
+      <li><a href="#">Summer Intensive</a></li>
+    </ul>
+  </div>
+  <div class="footer-col">
+    <h4>About</h4>
+    <ul>
+      <li><a href="#">Our Mission</a></li>
+      <li><a href="#">Team</a></li>
+      <li><a href="#">Partners</a></li>
+      <li><a href="#">Press</a></li>
+    </ul>
+  </div>
+  <div class="footer-col">
+    <h4>Resources</h4>
+    <ul>
+      <li><a href="#">FAQ</a></li>
+      <li><a href="#">Blog</a></li>
+      <li><a href="#">Donate</a></li>
+      <li><a href="#">Contact</a></li>
+    </ul>
+  </div>
+</footer>
+
+<div class="footer-bottom">
+  <p>© 2025 PRIME Mentorship. All rights reserved.</p>
+  <span class="footer-nonprofit">501(c)(3) Nonprofit Organization</span>
+</div>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
